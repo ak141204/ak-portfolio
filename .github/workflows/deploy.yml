@@ -41,7 +41,7 @@ jobs:
         run: npm run build
         env:
           PAGES_BASE_PATH: ${{ steps.setup_pages.outputs.base_path }}
-          NEXT_PUBLIC_SITE_URL: https://ak141204.github.io/ak-portfolio
+          NEXT_PUBLIC_SITE_URL: ${{ steps.setup_pages.outputs.base_url }}
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
