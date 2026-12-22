@@ -66,6 +66,21 @@ NEXT_PUBLIC_SITE_URL=https://your-domain.example
 
 If unset, it falls back to `http://localhost:3000` (see `content/site.ts`).
 
+## Deployment (GitHub Pages)
+
+The site is deployed as a static export to GitHub Pages at
+`https://ak141204.github.io/ak-portfolio/` by
+`.github/workflows/deploy.yml` on every push to `main`.
+
+- `next.config.ts` uses `output: "export"`, `trailingSlash: true`, and
+  `basePath: process.env.PAGES_BASE_PATH` (set by `actions/configure-pages`
+  to `/ak-portfolio`; unset locally so `npm run dev` serves from `/`).
+- `NEXT_PUBLIC_SITE_URL` is set in the workflow to the Pages URL so
+  metadata, `sitemap.xml` and `robots.txt` use the production domain.
+- Repository setting: **Settings → Pages → Build and deployment → Source**
+  must be set to **GitHub Actions**.
+- `npm run build` writes the static site to `out/`.
+
 ## Resume PDF
 
 The `/resume` page is a printable HTML resume. The **Print / Save as PDF** button calls `window.print()`, and a print stylesheet hides the site header, footer, page header and CTA panels while avoiding page breaks inside entries.
